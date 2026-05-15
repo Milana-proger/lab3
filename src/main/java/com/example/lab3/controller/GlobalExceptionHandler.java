@@ -18,8 +18,14 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(MissionException.class)
-    public ResponseEntity<MessageError> handleArgument(MissionException missionException) {
+    public ResponseEntity<MessageError> handleMissionException(MissionException missionException) {
         MessageError error = new MessageError(missionException.getMessage(), LocalDateTime.now());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<MessageError> handleException(Exception exception) {
+        MessageError error = new MessageError("Внутренняя ошибка: " + exception.getMessage(), LocalDateTime.now());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 }

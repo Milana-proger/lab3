@@ -51,6 +51,33 @@ public class MissionService {
 
     public Mission saveMission(Mission mission) {
         if (mission!=null) {
+            if (mission.getMissionId() != null && missionRepository.existsByMissionId(mission.getMissionId())) {
+                throw new MissionNotFoundException("Миссия с id " + mission.getMissionId() + " уже существует!");
+            }
+            if (mission.getCurse()!=null) {
+                mission.getCurse().setMission(mission);
+            }
+            if (mission.getEconomicAssessment()!=null) {
+                mission.getEconomicAssessment().setMission(mission);
+            }
+            if (mission.getCivilianImpact()!=null) {
+                mission.getCivilianImpact().setMission(mission);
+            }
+            if (mission.getEnvironmentConditions()!=null) {
+                mission.getEnvironmentConditions().setMission(mission);
+            }
+            if (mission.getSorcerers()!=null) {
+                mission.getSorcerers().forEach(s -> s.setMission(mission));
+            }
+            if (mission.getTechniques()!=null) {
+                mission.getTechniques().forEach(s -> s.setMission(mission));
+            }
+            if (mission.getOperationTimeLines()!=null) {
+                mission.getOperationTimeLines().forEach(s -> s.setMission(mission));
+            }
+            if (mission.getEnemyActivities()!=null) {
+                mission.getEnemyActivities().forEach(s -> s.setMission(mission));
+            }
             return missionRepository.save(mission);
         }
         throw new MissionNotFoundException("Миссия для сохранения не может быть пустой!");

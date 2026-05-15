@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Архив миссий Токийского магического колледжа</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Архив миссий Токийского магического колледжа</h1>
+        <div class="toolbar">
+            <button id="refreshBtn" class="btn btn-primary">↻ Обновить список</button>
+            <label for="fileUpload" class="btn btn-secondary">📂 Загрузить миссии</label>
+			<input type="file" id="fileUpload" multiple 
+				   accept=".txt,.json,.yml,.yaml,.xml,*/*" 
+				   style="display:none">
+            <span id="uploadStatus" class="status-text"></span>
+        </div>
+    </header>
+
+    <main id="missionsContainer">
+        <p class="info-message">Загрузка миссий...</p>
+    </main>
+
+    <template id="missionCardTemplate">
+        <div class="mission-card">
+            <div class="card-header">
+                <div class="summary">
+                    <span class="mission-id"></span>
+                    <span class="mission-date"></span>
+                    <span class="mission-location"></span>
+                    <span class="mission-outcome"></span>
+                    <span class="mission-damage"></span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-small btn-expand" title="Развернуть детали">▼</button>
+                    <button class="btn btn-small btn-report" title="Создать отчёт">📄</button>
+                    <button class="btn btn-small btn-delete" title="Удалить миссию">✕</button>
+                </div>
+            </div>
+            <div class="card-body hidden">
+                <!-- Динамически заполняется -->
+            </div>
+        </div>
+    </template>
+
+    <div id="reportModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">×</span>
+            <h3>Выберите формат отчёта</h3>
+            <select id="reportTypeSelect">
+                <option value="DETAILED">Подробный (DETAILED)</option>
+                <option value="SHORT">Краткий (SHORT)</option>
+            </select>
+            <button id="reportGenerateBtn" class="btn btn-primary">Сгенерировать</button>
+        </div>
+    </div>
+
+    <div id="notificationArea"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

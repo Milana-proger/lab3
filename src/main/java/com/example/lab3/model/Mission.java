@@ -30,7 +30,6 @@ public class Mission {
     @Column(name = "damage_cost")
     private Long damageCost;
     @OneToOne(mappedBy = "mission", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    @JoinColumn(name = "curse_id")
     private Curse curse;
     @Singular
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
@@ -41,7 +40,6 @@ public class Mission {
     @Column(name = "note")
     private String note;
     @OneToOne(mappedBy = "mission", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    @JoinColumn(name = "economic_assessment_id")
     private EconomicAssessment economicAssessment;
     @Singular
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
@@ -50,10 +48,8 @@ public class Mission {
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<EnemyActivity> enemyActivities;
     @OneToOne(mappedBy = "mission", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    @JoinColumn(name = "civilian_impact_id")
     private CivilianImpact civilianImpact;
     @OneToOne(mappedBy = "mission", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    @JoinColumn(name = "environment_conditions_id")
     private EnvironmentConditions environmentConditions;
 
     @Override

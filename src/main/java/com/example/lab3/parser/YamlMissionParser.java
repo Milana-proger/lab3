@@ -4,6 +4,10 @@ import com.example.lab3.exception.MissionParserException;
 import com.example.lab3.model.*;
 import org.yaml.snakeyaml.Yaml;
 
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -17,7 +21,7 @@ public class YamlMissionParser implements MissionParser {
         Map<String, Object> yamlMaps = yaml.load(data);
         Mission.MissionBuilder missionBuilder = Mission.builder()
                 .missionId(getString(yamlMaps, "missionId"))
-                .date(getString(yamlMaps, "date"))
+                .date(getDate(yamlMaps, "date"))
                 .location(getString(yamlMaps, "location"))
                 .outcome(getString(yamlMaps, "outcome"))
                 .damageCost(getLong(yamlMaps, "damageCost"))
@@ -82,6 +86,15 @@ public class YamlMissionParser implements MissionParser {
     private String getString(Map<String, Object> yamlMaps, String key) {
         Object value = yamlMaps.get(key);
         return value != null ? value.toString() : null;
+    }
+
+    private String getDate(Map<String, Object> yamlMaps, String key) {
+        Object value = yamlMaps.get(key);
+        if (value == null) {
+            return null;
+        }
+        Date date = (Date) value;
+        return date.toInstant().atOffset(ZoneOffset.UTC).format(DateTimeFormatter.ISO_LOCAL_DATE);
     }
 
     private Long getLong(Map<String, Object> yamlMaps, String key) {
